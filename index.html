@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story ♥</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Audio Player (hidden) -->
+    <audio id="backgroundMusic" loop>
+        <source src="/static/audio.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen active">
+        <div class="hearts-background">
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+        </div>
+        
+        <div class="login-container">
+            <div class="login-box">
+                <div class="lock-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="5" y="11" width="14" height="10" rx="2" ry="2"></rect>
+                        <path d="M12 16v2"></path>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </div>
+                <h1>The Door to My Heart</h1>
+                <p class="subtitle">Enter the key to unlock our memories</p>
+                
+                <form id="loginForm">
+                    <div class="input-group">
+                        <input type="text" id="username" placeholder="Your name(no spaces)" required>
+                        <span class="input-icon">👤</span>
+                    </div>
+                    
+                    <div class="input-group">
+                        <input type="password" id="password" placeholder="4 Digits, Date(eg:0223)" required>
+                        <span class="input-icon">🔑</span>
+                    </div>
+                    
+                    <button type="submit" class="login-btn">
+                        <span>Unlock Our Story</span>
+                        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                    
+                    <p class="error-message" id="errorMessage"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Door Opening Animation -->
+    <div id="doorScreen" class="screen">
+        <div class="door-container">
+            <div class="door door-left">
+                <div class="door-panel"></div>
+            </div>
+            <div class="door door-right">
+                <div class="door-panel"></div>
+            </div>
+            <div class="door-center">
+                <div class="heart-burst">
+                    <div class="burst-heart"></div>
+                    <div class="burst-heart"></div>
+                    <div class="burst-heart"></div>
+                    <div class="burst-heart"></div>
+                    <div class="burst-heart"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="screen">
+        <nav class="navbar">
+            <div class="nav-content">
+                <h2 class="nav-title">Our Journey Together</h2>
+                <button id="musicToggle" class="music-toggle">
+                    <span class="music-icon">🎵</span>
+                </button>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="line">6 Years</span>
+                    <span class="line">of Love</span>
+                </h1>
+                <p class="hero-subtitle">Every moment with you is a treasure</p>
+                <div class="scroll-indicator">
+                    <span>Scroll to explore our memories</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M5 12l7 7 7-7"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="floating-hearts">
+                <div class="float-heart"></div>
+                <div class="float-heart"></div>
+                <div class="float-heart"></div>
+            </div>
+        </section>
+
+        <section class="timeline">
+            <div class="timeline-header">
+                <h2>Our Beautiful Moments</h2>
+                <p>A year of laughter, love, and unforgettable memories</p>
+            </div>
+
+            <div class="timeline-content">
+                <!-- Memory Card 1 -->
+                <div class="memory-card" data-reveal="left">
+                  <div class="memory-date">
+                    <span class="year">2019</span>
+                  </div>
+                  <div class="memory-content">
+                    <div class="memory-image">
+                      <img src="static/photos/1.jpg" alt="Memory 2019">
+                      <div class="image-overlay"></div>
+                    </div>
+                    <div class="memory-text">
+                      <h3>Our First Date</h3>
+                      <p>The day everything changed. Coffee turned into hours of conversation, and I knew you were special.</p>
+                      <span class="memory-tag">💕 Beginning</span>
+                    </div>
+                  </div>
+                </div>
+              
+                <!-- Memory Card 2 -->
+                <div class="memory-card" data-reveal="right">
+                  <div class="memory-date">
+                    <span class="year">2020</span>
+                  </div>
+                  <div class="memory-content">
+                    <div class="memory-image">
+                      <img src="static/photos/8.jpg" alt="Memory 2020">
+                      <div class="image-overlay"></div>
+                    </div>
+                    <div class="memory-text">
+                      <h3>Our Adventure</h3>
+                      <p>Exploring new places together, getting lost and finding our way. Every wrong turn was perfect with you.</p>
+                      <span class="memory-tag">🗺️ Adventure</span>
+                    </div>
+                  </div>
+                </div>
+              
+                <!-- Memory Card 3 -->
+                <div class="memory-card" data-reveal="left">
+                  <div class="memory-date">
+                    <span class="year">2021</span>
+                  </div>
+                  <div class="memory-content">
+                    <div class="memory-image">
+                      <img src="static/photos/15.jpg" alt="Memory 2021">
+                      <div class="image-overlay"></div>
+                    </div>
+                    <div class="memory-text">
+                      <h3>Sunset Together</h3>
+                      <p>Watching the sky turn soft and golden with your hand in mine. Pure peace.</p>
+                      <span class="memory-tag">🌅 Romance</span>
+                    </div>
+                  </div>
+                </div>
+              
+                <!-- Memory Card 4 -->
+                <div class="memory-card" data-reveal="right">
+                  <div class="memory-date">
+                    <span class="year">2022</span>
+                  </div>
+                  <div class="memory-content">
+                    <div class="memory-image">
+                      <img src="static/photos/22.jpg" alt="Memory 2022">
+                      <div class="image-overlay"></div>
+                    </div>
+                    <div class="memory-text">
+                      <h3>Celebrating Us</h3>
+                      <p>Dancing in the kitchen, laughing until our sides hurt. The simplest moments became my favorite.</p>
+                      <span class="memory-tag">🎉 Joy</span>
+                    </div>
+                  </div>
+                </div>
+              
+                <!-- Memory Card 5 -->
+                <div class="memory-card" data-reveal="left">
+                  <div class="memory-date">
+                    <span class="year">2023</span>
+                  </div>
+                  <div class="memory-content">
+                    <div class="memory-image">
+                      <img src="static/photos/33.jpg" alt="Memory 2023">
+                      <div class="image-overlay"></div>
+                    </div>
+                    <div class="memory-text">
+                      <h3>One of My Favorite Days</h3>
+                      <p>Just us, living the moment. Every year with you feels like a new reason to smile.</p>
+                      <span class="memory-tag">❤️ Love</span>
+                    </div>
+                  </div>
+                </div>
+              
+                <!-- Memory Card 6 -->
+                <div class="memory-card" data-reveal="right">
+                  <div class="memory-date">
+                    <span class="year">2024</span>
+                  </div>
+                  <div class="memory-content">
+                    <div class="memory-image">
+                      <img src="static/photos/44.jpg" alt="Memory 2024">
+                      <div class="image-overlay"></div>
+                    </div>
+                    <div class="memory-text">
+                      <h3>Still Choosing You</h3>
+                      <p>Another chapter of us—more laughs, more memories, more love than ever.</p>
+                      <span class="memory-tag">💑 Together</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+        </section>
+
+        <!-- PHOTO GALLERY SECTION -->
+        <section class="photo-gallery">
+            <div class="gallery-header">
+                <h2>Our Photo Collection</h2>
+                <p>Every picture tells our story</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                  <img src="static/photos/1.jpg" alt="Memory 1">
+                  <div class="gallery-overlay"><span class="gallery-caption">You’re my favorite kind of forever.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/2.jpg" alt="Memory 2">
+                  <div class="gallery-overlay"><span class="gallery-caption">Somehow, you feel like home.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/3.jpg" alt="Memory 3">
+                  <div class="gallery-overlay"><span class="gallery-caption">If love had a face, it’d look like this moment.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/4.jpg" alt="Memory 4">
+                  <div class="gallery-overlay"><span class="gallery-caption">I’d choose you in every timeline.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/5.jpg" alt="Memory 5">
+                  <div class="gallery-overlay"><span class="gallery-caption">This is what my heart was waiting for.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/6.jpg" alt="Memory 6">
+                  <div class="gallery-overlay"><span class="gallery-caption">You make ordinary days feel golden.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/7.jpg" alt="Memory 7">
+                  <div class="gallery-overlay"><span class="gallery-caption">Loving you is the easiest thing I’ve ever done.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/8.jpg" alt="Memory 8">
+                  <div class="gallery-overlay"><span class="gallery-caption">Every smile of yours feels like a promise.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/9.jpg" alt="Memory 9">
+                  <div class="gallery-overlay"><span class="gallery-caption">You’re my calm in the chaos.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/10.jpg" alt="Memory 10">
+                  <div class="gallery-overlay"><span class="gallery-caption">I fall for you a little more every day.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/11.jpg" alt="Memory 11">
+                  <div class="gallery-overlay"><span class="gallery-caption">Your hand fits mine like it always belonged there.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/12.jpg" alt="Memory 12">
+                  <div class="gallery-overlay"><span class="gallery-caption">You’re the sweetest part of my life.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/13.jpg" alt="Memory 13">
+                  <div class="gallery-overlay"><span class="gallery-caption">With you, even silence feels beautiful.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/14.jpg" alt="Memory 14">
+                  <div class="gallery-overlay"><span class="gallery-caption">This love looks good on us.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/15.jpg" alt="Memory 15">
+                  <div class="gallery-overlay"><span class="gallery-caption">I found my favorite person in you.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/16.jpg" alt="Memory 16">
+                  <div class="gallery-overlay"><span class="gallery-caption">You’re the reason I believe in fate.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/17.jpg" alt="Memory 17">
+                  <div class="gallery-overlay"><span class="gallery-caption">Meet me here again—always.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/18.jpg" alt="Memory 18">
+                  <div class="gallery-overlay"><span class="gallery-caption">I like who I am when I’m with you.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/19.jpg" alt="Memory 19">
+                  <div class="gallery-overlay"><span class="gallery-caption">You’re my favorite “what if” that came true.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/20.jpg" alt="Memory 20">
+                  <div class="gallery-overlay"><span class="gallery-caption">You + me = my happy place.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/21.jpg" alt="Memory 21">
+                  <div class="gallery-overlay"><span class="gallery-caption">Every love song makes sense now.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/22.jpg" alt="Memory 22">
+                  <div class="gallery-overlay"><span class="gallery-caption">You’re the best part of my day.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/23.jpg" alt="Memory 23">
+                  <div class="gallery-overlay"><span class="gallery-caption">I’d pause time right here with you.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/24.jpg" alt="Memory 24">
+                  <div class="gallery-overlay"><span class="gallery-caption">You make my heart feel safe.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/25.jpg" alt="Memory 25">
+                  <div class="gallery-overlay"><span class="gallery-caption">Forever sounds better with you in it.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/26.jpg" alt="Memory 26">
+                  <div class="gallery-overlay"><span class="gallery-caption">I love you more than yesterday—less than tomorrow.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/27.jpg" alt="Memory 27">
+                  <div class="gallery-overlay"><span class="gallery-caption">You’re my favorite kind of magic.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/28.jpg" alt="Memory 28">
+                  <div class="gallery-overlay"><span class="gallery-caption">This moment is my love language.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/29.jpg" alt="Memory 29">
+                  <div class="gallery-overlay"><span class="gallery-caption">Still can’t believe I get to love you.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/30.jpg" alt="Memory 30">
+                  <div class="gallery-overlay"><span class="gallery-caption">You’re the soft place my heart lands.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/31.jpg" alt="Memory 31">
+                  <div class="gallery-overlay"><span class="gallery-caption">I’d do this life over, just to find you sooner.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/32.jpg" alt="Memory 32">
+                  <div class="gallery-overlay"><span class="gallery-caption">Your laugh is my favorite sound.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/33.jpg" alt="Memory 33">
+                  <div class="gallery-overlay"><span class="gallery-caption">You make my world feel brighter.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/34.jpg" alt="Memory 34">
+                  <div class="gallery-overlay"><span class="gallery-caption">In a room full of people, I’d still find you.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/35.jpg" alt="Memory 35">
+                  <div class="gallery-overlay"><span class="gallery-caption">My favorite memories start with you.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/36.jpg" alt="Memory 36">
+                  <div class="gallery-overlay"><span class="gallery-caption">I’m grateful for every second with you.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/37.jpg" alt="Memory 37">
+                  <div class="gallery-overlay"><span class="gallery-caption">You’re my once-in-a-lifetime.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/38.jpg" alt="Memory 38">
+                  <div class="gallery-overlay"><span class="gallery-caption">This is the kind of love I prayed for.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/39.jpg" alt="Memory 39">
+                  <div class="gallery-overlay"><span class="gallery-caption">You’re my favorite hello and hardest goodbye.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/40.jpg" alt="Memory 40">
+                  <div class="gallery-overlay"><span class="gallery-caption">Your eyes feel like a warm sunrise.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/41.jpg" alt="Memory 41">
+                  <div class="gallery-overlay"><span class="gallery-caption">I’m happiest right next to you.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/42.jpg" alt="Memory 42">
+                  <div class="gallery-overlay"><span class="gallery-caption">I’d rather do everything slowly with you.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/43.jpg" alt="Memory 43">
+                  <div class="gallery-overlay"><span class="gallery-caption">You’re the love I didn’t know I needed.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/44.jpg" alt="Memory 44">
+                  <div class="gallery-overlay"><span class="gallery-caption">Every picture is proof: we’re real.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/45.jpg" alt="Memory 45">
+                  <div class="gallery-overlay"><span class="gallery-caption">You’re my favorite place to be.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/46.jpg" alt="Memory 46">
+                  <div class="gallery-overlay"><span class="gallery-caption">I’ll keep choosing you, every day.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/47.jpg" alt="Memory 47">
+                  <div class="gallery-overlay"><span class="gallery-caption">Love looks like this—us.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/48.jpg" alt="Memory 48">
+                  <div class="gallery-overlay"><span class="gallery-caption">I found my peace in your arms.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/49.jpg" alt="Memory 49">
+                  <div class="gallery-overlay"><span class="gallery-caption">You’re my favorite chapter.</span></div>
+                </div>
+              
+                <div class="gallery-item">
+                  <img src="static/photos/50.jpg" alt="Memory 50">
+                  <div class="gallery-overlay"><span class="gallery-caption">Here’s to all the love we haven’t lived yet.</span></div>
+                </div>
+              </div>
+              
+            
+            <!-- Lightbox for enlarged view -->
+            <div id="lightbox" class="lightbox">
+                <span class="lightbox-close">&times;</span>
+                <img class="lightbox-content" id="lightbox-img">
+                <div class="lightbox-caption" id="lightbox-caption"></div>
+                <button class="lightbox-prev">&#10094;</button>
+                <button class="lightbox-next">&#10095;</button>
+            </div>
+        </section>
+
+        <section class="love-letter">
+            <div class="letter-container">
+                <div class="letter-paper">
+                    <div class="letter-header">
+                        <svg class="heart-seal" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                        <h2>To My Love</h2>
+                    </div>
+                    <div class="letter-content">
+                        <p>Six years ago, you walked into my life and everything changed. Every sunrise is brighter, every song sounds sweeter, and every moment is more meaningful because you're in it.</p>
+                        
+                        <p>Thank you for the laughter that echoes through our days, for the comfort of your presence, and for loving me in all the ways I never knew I needed.</p>
+                        
+                        <p>Here's to the memories we've made and to countless more to come. You are my favorite everything.</p>
+                        
+                        <p class="letter-signature">Forever yours,<br><span>Your Partner in Love</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-heart">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                </div>
+                <p>Six Years of Us</p>
+                <p class="footer-quote">"In all the world, there is no heart for me like yours."</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
